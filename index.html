@@ -1,123 +1,120 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>IZZY — Connect Together</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IZZY — Free Chat</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{
-background:#050814;color:white;font-family:Segoe UI,sans-serif;
-min-height:100vh;overflow-x:hidden
+ background:#050814;color:white;
+ font-family:Segoe UI,sans-serif;min-height:100vh;
 }
 button,input,textarea{font:inherit}
 button{cursor:pointer;border:0}
-#particles{position:fixed;inset:0;pointer-events:none;z-index:0}
-.glow{position:fixed;width:300px;height:300px;border-radius:50%;
-filter:blur(110px);opacity:.2;pointer-events:none;z-index:0}
+#particles{position:fixed;inset:0;z-index:0;pointer-events:none}
+.glow{position:fixed;width:300px;height:300px;
+ border-radius:50%;filter:blur(110px);opacity:.2;
+ pointer-events:none}
 .g1{background:#087bff;top:0;left:-100px}
 .g2{background:#782cff;bottom:0;right:-100px}
 .page{position:relative;z-index:1;min-height:100vh}
 .hidden{display:none!important}
 header{
-display:flex;align-items:center;justify-content:space-between;
-padding:20px 6%;border-bottom:1px solid #172747;
-background:#080f20dd;position:sticky;top:0;z-index:5;
-backdrop-filter:blur(15px)
+ display:flex;justify-content:space-between;align-items:center;
+ padding:19px 6%;background:#080f20dd;
+ border-bottom:1px solid #203453;position:sticky;top:0;z-index:5
 }
-.logo{font-size:27px;font-weight:900;letter-spacing:3px;
-color:#81baff;text-shadow:0 0 18px #087bff}
-button,.btn{
-padding:13px 18px;border-radius:12px;color:white;
-background:linear-gradient(100deg,#087bff,#704cff);
-font-weight:bold;margin-top:10px
+.logo{font-size:29px;font-weight:900;letter-spacing:3px;
+ color:#80baff;text-shadow:0 0 18px #087bff}
+button{
+ padding:13px 18px;border-radius:12px;color:white;
+ background:linear-gradient(100deg,#087bff,#704cff);
+ font-weight:bold;margin-top:10px
 }
 .secondary{background:#17243c;border:1px solid #344e75}
 input,textarea{
-width:100%;padding:14px;margin:7px 0;border-radius:11px;
-background:#080f20;border:1px solid #263e65;color:white;
-outline:none
+ width:100%;padding:14px;margin:7px 0;
+ border-radius:11px;background:#080f20;
+ border:1px solid #263e65;color:white;outline:none
 }
-textarea{resize:vertical;min-height:90px}
+textarea{min-height:90px;resize:vertical}
 input:focus,textarea:focus{border-color:#399bff}
 .card{
-background:#101b32eF;border:1px solid #29446e;
-border-radius:20px;padding:24px;margin:15px auto;
-width:100%;max-width:460px;box-shadow:0 0 30px #087bff15
+ background:#101b32;border:1px solid #29446e;
+ border-radius:20px;padding:23px;margin:18px auto;
+ width:100%;max-width:450px
 }
-h1{font-size:clamp(45px,9vw,78px);
-background:linear-gradient(100deg,#fff,#69b7ff,#a18aff);
-background-clip:text;-webkit-background-clip:text;color:transparent}
+.center{text-align:center}
+h1{font-size:clamp(48px,10vw,80px);
+ background:linear-gradient(100deg,#fff,#69b7ff,#a18aff);
+ background-clip:text;-webkit-background-clip:text;color:transparent}
 h2{margin-bottom:12px}
 p{color:#a9bad4;line-height:1.7}
-.center{text-align:center}
-.welcome{padding:65px 18px 35px;text-align:center;max-width:850px;margin:auto}
-.tag{display:inline-block;padding:9px 18px;border-radius:30px;
-border:1px solid #24558d;background:#10213b;color:#80bdff;
-letter-spacing:2px;font-size:12px;margin-bottom:25px}
-.features{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:30px auto}
+.welcome{max-width:850px;margin:auto;padding:65px 18px;text-align:center}
+.tag{
+ display:inline-block;padding:9px 18px;border-radius:30px;
+ border:1px solid #24558d;background:#10213b;
+ color:#80bdff;letter-spacing:2px;font-size:12px;margin-bottom:25px
+}
+.features{display:flex;flex-wrap:wrap;justify-content:center;
+ gap:12px;margin:30px auto}
 .feature{background:#142441;border:1px solid #29446e;
-padding:13px 17px;border-radius:13px;color:#c8dafa;font-size:13px}
-.start{padding:17px 55px;font-size:18px;border-radius:30px;
-box-shadow:0 0 30px #087bff66}
-#auth{max-width:420px;margin:35px auto}
+ padding:13px 17px;border-radius:13px;color:#c8dafa}
+.start{padding:17px 55px;font-size:19px;border-radius:30px;
+ box-shadow:0 0 30px #087bff66}
+#auth{max-width:420px}
+.status{color:#86bdff;font-size:13px;margin-top:12px;min-height:20px}
+.dashboard,.section{max-width:900px;margin:auto;padding:28px 16px}
+.userbar{display:flex;align-items:center;gap:12px;
+ background:#101b32;border:1px solid #29446e;
+ border-radius:17px;padding:14px;margin-bottom:25px}
+.avatar{width:45px;height:45px;border-radius:50%;
+ object-fit:cover;border:2px solid #68aaff}
+.userinfo{flex:1;min-width:0}
 .small{font-size:12px;color:#8298b8}
-#message,#status{color:#86bdff;font-size:13px;margin-top:12px}
-.top-actions{display:flex;gap:8px;align-items:center}
-.avatar{
-width:43px;height:43px;border-radius:50%;object-fit:cover;
-border:2px solid #68aaff;background:#172c4e
-}
-.searchbox{max-width:450px;margin:20px auto}
-.dashboard{max-width:950px;margin:auto;padding:30px 18px}
-.userbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;
-background:#101b32;border:1px solid #263e65;border-radius:17px;
-padding:15px;margin-bottom:30px}
-.userbar .info{flex:1;min-width:100px}
-.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-gap:22px;max-width:620px;margin:30px auto}
+.menu-grid{display:grid;grid-template-columns:repeat(2,1fr);
+ gap:17px;max-width:620px;margin:30px auto}
 .menu-item{
-background:#101b32;border:1px solid #29446e;border-radius:22px;
-padding:23px 10px;text-align:center;color:white;
-transition:.2s;min-height:145px
+ min-height:145px;background:#101b32;border:1px solid #29446e;
+ border-radius:22px;color:white;padding:18px 8px;
+ transition:.2s
 }
-.menu-item:hover{transform:translateY(-5px);box-shadow:0 0 25px #087bff55}
+.menu-item:active{transform:scale(.96)}
 .circle{
-width:65px;height:65px;border-radius:50%;
-background:linear-gradient(140deg,#087bff,#754bff);
-display:grid;place-items:center;font-size:29px;margin:0 auto 12px;
-box-shadow:0 0 20px #087bff55
+ width:65px;height:65px;border-radius:50%;
+ background:linear-gradient(140deg,#087bff,#754bff);
+ display:grid;place-items:center;font-size:29px;
+ margin:0 auto 12px;box-shadow:0 0 20px #087bff55
 }
-.section{max-width:650px;margin:20px auto}
-.listitem{
-background:#142441;border:1px solid #29446e;border-radius:14px;
-padding:14px;margin:10px 0;display:flex;align-items:center;
-gap:12px;cursor:pointer
-}
+.searchbox{max-width:480px;margin:20px auto}
+.listitem{display:flex;align-items:center;gap:12px;
+ background:#142441;border:1px solid #29446e;
+ border-radius:14px;padding:12px;margin:10px 0}
 .listitem img{width:42px;height:42px;border-radius:50%;object-fit:cover}
-.listitem .info{flex:1}
+.listitem .info{flex:1;min-width:0}
 .chatbox{
-height:55vh;min-height:280px;overflow-y:auto;
-background:#080f20;border:1px solid #29446e;
-border-radius:16px;padding:14px;margin:15px 0
+ height:48vh;min-height:260px;overflow-y:auto;
+ background:#080f20;border:1px solid #29446e;
+ border-radius:15px;padding:12px;margin:15px 0
 }
-.msg{background:#172a49;border-radius:14px;padding:11px;
-margin:9px 0;max-width:85%;overflow-wrap:anywhere}
+.msg{background:#172a49;border-radius:13px;
+ padding:11px;margin:9px 0;max-width:85%;overflow-wrap:anywhere}
 .msg.mine{margin-left:auto;background:#164e91}
-.msg img{max-width:100%;border-radius:10px;margin-top:7px}
-.msg small{display:block;color:#a6b8d6;margin-bottom:5px}
+.msg small{display:block;color:#b4c7e5;margin-bottom:5px}
+.msg img{max-width:100%;border-radius:10px}
 .chatcontrols{display:flex;gap:7px;align-items:center}
 .chatcontrols input{flex:1;min-width:0}
 .chatcontrols button{margin:0}
-.result{margin-top:12px}
-footer{text-align:center;padding:30px;color:#7388a8;font-size:12px}
+footer{text-align:center;padding:30px;color:#7185a5;font-size:12px}
 @media(max-width:500px){
-header{padding:15px 4%}
-.menu-grid{gap:12px}
-.menu-item{padding:18px 7px;min-height:130px}
-.dashboard{padding:22px 12px}
+ header{padding:15px 4%}
+ .menu-grid{gap:12px}
+ .menu-item{min-height:130px}
+ .dashboard,.section{padding:20px 12px}
 }
 </style>
 </head>
@@ -130,18 +127,15 @@ header{padding:15px 4%}
 <div class="page">
 
 <header>
- <div class="logo">𝖎𝘇𝘟𝘺</div>
- <div class="top-actions">
-  <span id="online" class="small">● IZZY ONLINE</span>
-  <button id="headerLogout" class="secondary hidden" onclick="signOut()">Logout</button>
- </div>
+ <div class="logo">𝖎𝘇𝘇𝘺</div>
+ <button id="logoutTop" class="secondary hidden">Logout</button>
 </header>
 
-<!-- WELCOME PAGE -->
+<!-- WELCOME -->
 <section id="welcome" class="welcome">
  <div class="tag">WELCOME TO IZZY</div>
  <h1>Free Chat</h1>
- <p style="margin:20px auto;max-width:570px">
+ <p style="max-width:570px;margin:20px auto">
  A place to chat, connect and share moments.
  Meet new people, make conversations and stay respectful.
  Welcome to a new way of connecting.
@@ -155,132 +149,142 @@ header{padding:15px 4%}
   <div class="feature">✦ User Search</div>
  </div>
 
- <button class="start" onclick="goAuth()">START ✦</button>
+ <button class="start" id="startBtn">START ✦</button>
 </section>
 
-<!-- LOGIN PAGE -->
-<section id="auth" class="card hidden center">
+<!-- AUTH -->
+<section id="auth" class="card center hidden">
  <h2>Welcome to IZZY</h2>
- <p>Connect with people around you.</p>
+ <p>Login or create your account.</p>
  <input id="email" type="email" placeholder="Email address">
  <input id="password" type="password" placeholder="Password">
- <button onclick="signIn()">Login</button>
- <button class="secondary" onclick="signUp()">Create Account</button>
- <button class="secondary" onclick="showPage('welcome')">Back</button>
- <div id="message"></div>
+ <button id="loginBtn">Login</button>
+ <button id="registerBtn" class="secondary">Create Account</button>
+ <button id="backBtn" class="secondary">Back</button>
+ <div id="authMessage" class="status"></div>
 </section>
 
 <!-- DASHBOARD -->
 <section id="dashboard" class="dashboard hidden">
 
  <div class="userbar">
-  <img id="topAvatar" class="avatar" src="https://placehold.co/100x100/172c4e/ffffff?text=I">
-  <div class="info">
+  <img id="topAvatar" class="avatar"
+  src="https://placehold.co/100x100/172c4e/ffffff?text=I">
+  <div class="userinfo">
    <b id="topName">Welcome!</b>
    <p id="topEmail" class="small"></p>
   </div>
-  <button class="secondary" onclick="openSection('profile')">Profile</button>
+  <button id="profileBtn">Profile</button>
  </div>
 
  <div class="searchbox">
-  <input id="userSearch" placeholder="🔍 Search people by username..." oninput="searchUsers()">
-  <div id="searchResults" class="result"></div>
+  <input id="userSearch" placeholder="🔍 Search users...">
+  <div id="searchResults"></div>
  </div>
 
  <h2 class="center">Explore IZZY</h2>
- <p class="center">Choose where you want to go.</p>
+ <p class="center">Choose your destination.</p>
 
  <div class="menu-grid">
-  <button class="menu-item" onclick="openSection('private')">
+  <button class="menu-item" data-page="private">
    <div class="circle">💬</div>
-   <b>Private Chat</b><p class="small">Talk one to one</p>
+   <b>Private Chat</b>
+   <p class="small">Talk one to one</p>
   </button>
-  <button class="menu-item" onclick="openSection('groups')">
+
+  <button class="menu-item" data-page="groups">
    <div class="circle">👥</div>
-   <b>Group Chat</b><p class="small">Chat together</p>
+   <b>Group Chat</b>
+   <p class="small">Chat together</p>
   </button>
-  <button class="menu-item" onclick="openSection('profile')">
+
+  <button class="menu-item" data-page="profile">
    <div class="circle">👤</div>
-   <b>My Profile</b><p class="small">Edit your profile</p>
+   <b>My Profile</b>
+   <p class="small">Edit your profile</p>
   </button>
-  <button class="menu-item" onclick="openSection('chats')">
+
+  <button class="menu-item" data-page="chats">
    <div class="circle">✉️</div>
-   <b>My Chats</b><p class="small">Open conversations</p>
+   <b>My Chats</b>
+   <p class="small">Your conversations</p>
   </button>
  </div>
 
  <div class="center">
-  <button class="secondary" onclick="openSection('settings')">⚙ Settings</button>
+  <button class="secondary" data-page="settings">⚙ Settings</button>
  </div>
 </section>
 
 <!-- PRIVATE CHAT -->
 <section id="private" class="section card hidden">
- <button class="secondary" onclick="goDashboard()">← Back</button>
+ <button class="secondary backDashboard">← Back</button>
  <h2>Private Chat</h2>
- <p>Search a user to start a conversation.</p>
- <input id="privateSearch" placeholder="Enter username..." oninput="searchPrivate()">
+ <input id="privateSearch" placeholder="Search username...">
  <div id="privateResults"></div>
 </section>
 
-<!-- GROUPS -->
+<!-- GROUP CHAT -->
 <section id="groups" class="section card hidden">
- <button class="secondary" onclick="goDashboard()">← Back</button>
+ <button class="secondary backDashboard">← Back</button>
  <h2>Group Chat</h2>
- <input id="groupName" placeholder="Enter group name">
- <button onclick="createGroup()">Create Group</button>
- <p id="groupMessage"></p>
+ <input id="groupName" placeholder="Group name">
+ <button id="createGroupBtn">Create Group</button>
+ <p id="groupMessage" class="status"></p>
  <div id="groupList"></div>
 </section>
 
 <!-- MY CHATS -->
 <section id="chats" class="section card hidden">
- <button class="secondary" onclick="goDashboard()">← Back</button>
+ <button class="secondary backDashboard">← Back</button>
  <h2>My Conversations</h2>
  <div id="chatList">Loading...</div>
 </section>
 
 <!-- PROFILE -->
 <section id="profile" class="section card hidden">
- <button class="secondary" onclick="goDashboard()">← Back</button>
+ <button class="secondary backDashboard">← Back</button>
  <h2>My Profile</h2>
  <div class="center">
-  <img id="profileAvatar" class="avatar" style="width:90px;height:90px">
-  <p id="uploadMessage" class="small"></p>
-  <input type="file" id="avatarFile" accept="image/*">
-  <button onclick="uploadAvatar()">Upload Profile Picture</button>
+  <img id="profileAvatar" class="avatar"
+  style="width:90px;height:90px">
+  <input id="avatarFile" type="file" accept="image/*">
+  <button id="uploadAvatarBtn">Upload Picture</button>
+  <p id="uploadMessage" class="status"></p>
  </div>
- <input id="fullName" placeholder="Your name">
+ <input id="fullName" placeholder="Full name">
  <input id="username" placeholder="Username">
- <textarea id="bio" placeholder="Write something about yourself"></textarea>
- <button onclick="saveProfile()">Save Profile</button>
- <p id="profileMessage"></p>
+ <textarea id="bio" placeholder="Your bio"></textarea>
+ <button id="saveProfileBtn">Save Profile</button>
+ <p id="profileMessage" class="status"></p>
 </section>
 
 <!-- SETTINGS -->
 <section id="settings" class="section card hidden">
- <button class="secondary" onclick="goDashboard()">← Back</button>
+ <button class="secondary backDashboard">← Back</button>
  <h2>Settings</h2>
  <p>Welcome to IZZY settings.</p>
- <button onclick="signOut()">Logout</button>
+ <button id="settingsLogout" class="secondary">Logout</button>
 </section>
 
 <!-- CHAT WINDOW -->
 <section id="chatWindow" class="section card hidden">
- <button class="secondary" onclick="goDashboard()">← Back</button>
+ <button class="secondary backDashboard">← Back</button>
  <h2 id="chatTitle">Conversation</h2>
  <div id="chatMessages" class="chatbox"></div>
+
  <div class="chatcontrols">
-  <input id="chatText" placeholder="Write a message..." onkeydown="if(event.key==='Enter')sendMessage()">
-  <button onclick="sendMessage()">➤</button>
+  <input id="chatText" placeholder="Write a message...">
+  <button id="sendBtn">➤</button>
  </div>
- <input type="file" id="chatImage" accept="image/*">
- <button class="secondary" onclick="sendImage()">📷 Send Image</button>
- <p id="chatStatus"></p>
+
+ <input id="chatImage" type="file" accept="image/*">
+ <button id="sendImageBtn" class="secondary">📷 Send Image</button>
+ <p id="chatStatus" class="status"></p>
 </section>
 
 <footer>
- <b style="color:#80baff">𝖎𝘇𝘟𝘺</b><br>
+ <b style="color:#80baff">𝖎𝘇𝘇𝘺</b><br>
  Safe chatting starts with respect.<br>
  Thanks For Visiting IZZY ♡<br>
  IZZY created by Noyon<br>
@@ -290,87 +294,181 @@ header{padding:15px 4%}
 </div>
 
 <script>
-// SUPABASE SETTINGS
+"use strict";
+
+/* NAVIGATION - WORKS INDEPENDENTLY */
+const pages=[
+ "welcome","auth","dashboard","private",
+ "groups","chats","profile","settings","chatWindow"
+];
+
+function showPage(id){
+ pages.forEach(p=>{
+  document.getElementById(p).classList.add("hidden");
+ });
+ document.getElementById(id).classList.remove("hidden");
+ window.scrollTo(0,0);
+}
+
+function goDashboard(){
+ showPage("dashboard");
+ loadChats();
+}
+
+document.getElementById("startBtn").addEventListener("click",()=>{
+ showPage("auth");
+});
+
+document.getElementById("backBtn").addEventListener("click",()=>{
+ showPage("welcome");
+});
+
+document.querySelectorAll("[data-page]").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  const page=btn.dataset.page;
+  showPage(page);
+  if(page==="profile")loadProfile();
+  if(page==="chats"||page==="groups")loadChats();
+ });
+});
+
+document.querySelectorAll(".backDashboard").forEach(btn=>{
+ btn.addEventListener("click",goDashboard);
+});
+
+/* SUPABASE - SAFE INITIALIZATION */
 const SUPABASE_URL="https://qkhglalmmaqrbozdvrxq.supabase.co";
 const SUPABASE_KEY="sb_publishable_J2iVHeeE22xyRch-fhCezQ_vgRozaq_";
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
+let db=null;
 let currentUser=null;
-let currentProfile=null;
 let currentConversation=null;
 let realtimeChannel=null;
 
 const $=id=>document.getElementById(id);
-const say=(id,text)=>$(id).textContent=text;
+const say=(id,msg)=>$(id).textContent=msg;
 
-function showPage(id){
- ["welcome","auth","dashboard","private","groups","chats",
- "profile","settings","chatWindow"].forEach(x=>$(x).classList.add("hidden"));
- $(id).classList.remove("hidden");
- window.scrollTo(0,0);
+try{
+ if(window.supabase){
+  db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+ }
+}catch(e){
+ console.error("Supabase error:",e);
 }
 
-function goAuth(){showPage("auth")}
-function goDashboard(){showPage("dashboard");loadChats()}
+function requireDB(){
+ if(!db){
+  say("authMessage","Supabase could not load. Check your internet and refresh.");
+  return false;
+ }
+ return true;
+}
 
-function openSection(id){
- showPage(id);
- if(id==="profile")loadProfile();
- if(id==="chats"||id==="groups")loadChats();
+/* AUTH */
+async function signIn(){
+ if(!requireDB())return;
+
+ const email=$("email").value.trim();
+ const password=$("password").value;
+
+ if(!email||!password){
+  say("authMessage","Enter email and password.");
+  return;
+ }
+
+ say("authMessage","Logging in...");
+
+ try{
+  const {data,error}=await db.auth.signInWithPassword({email,password});
+  if(error)throw error;
+
+  currentUser=data.user;
+  await loadProfile();
+  $("logoutTop").classList.remove("hidden");
+  goDashboard();
+ }catch(e){
+  say("authMessage",e.message);
+ }
 }
 
 async function signUp(){
+ if(!requireDB())return;
+
  const email=$("email").value.trim();
  const password=$("password").value;
+
  if(!email||password.length<8){
-  say("message","Enter a valid email and password (minimum 8 characters).");
+  say("authMessage","Enter email and password (minimum 8 characters).");
   return;
  }
- say("message","Creating account...");
- const {data,error}=await db.auth.signUp({email,password});
- if(error){say("message",error.message);return}
- if(data.session){
-  currentUser=data.user;
-  await loadProfile();
-  goDashboard();
- }else{
-  say("message","Account created. Email confirmation may still be required by your settings.");
- }
-}
 
-async function signIn(){
- const email=$("email").value.trim();
- const password=$("password").value;
- if(!email||!password){say("message","Enter email and password.");return}
- say("message","Logging in...");
- const {data,error}=await db.auth.signInWithPassword({email,password});
- if(error){say("message",error.message);return}
- currentUser=data.user;
- await loadProfile();
- goDashboard();
+ say("authMessage","Creating account...");
+
+ try{
+  const {data,error}=await db.auth.signUp({email,password});
+  if(error)throw error;
+
+  if(data.session){
+   currentUser=data.user;
+   await loadProfile();
+   $("logoutTop").classList.remove("hidden");
+   goDashboard();
+  }else{
+   say("authMessage","Account created. Check email confirmation settings.");
+  }
+ }catch(e){
+  say("authMessage",e.message);
+ }
 }
 
 async function signOut(){
- if(realtimeChannel)await db.removeChannel(realtimeChannel);
- await db.auth.signOut();
- currentUser=null;currentProfile=null;
- showPage("welcome");
+ if(!db)return;
+
+ try{
+  if(realtimeChannel)await db.removeChannel(realtimeChannel);
+  const {error}=await db.auth.signOut();
+  if(error)throw error;
+
+  currentUser=null;
+  currentConversation=null;
+  $("logoutTop").classList.add("hidden");
+  showPage("welcome");
+ }catch(e){
+  alert(e.message);
+ }
 }
 
+$("loginBtn").addEventListener("click",signIn);
+$("registerBtn").addEventListener("click",signUp);
+$("logoutTop").addEventListener("click",signOut);
+$("settingsLogout").addEventListener("click",signOut);
+
+/* PROFILE */
 async function loadProfile(){
  if(!currentUser)return;
+
  const {data,error}=await db.from("profiles")
  .select("*").eq("id",currentUser.id).maybeSingle();
 
- if(error){console.error(error);return}
- currentProfile=data;
- if(!data)return;
+ if(error){
+  console.error(error);
+  return;
+ }
+
+ if(!data){
+  $("topName").textContent="IZZY User";
+  $("topEmail").textContent=currentUser.email||"";
+  return;
+ }
+
+ const avatar=data.avatar_url||
+ "https://placehold.co/100x100/172c4e/ffffff?text=I";
 
  $("topName").textContent=data.full_name||data.username||"IZZY User";
  $("topEmail").textContent=currentUser.email||"";
- const avatar=data.avatar_url||"https://placehold.co/100x100/172c4e/ffffff?text=I";
  $("topAvatar").src=avatar;
  $("profileAvatar").src=avatar;
+
  $("fullName").value=data.full_name||"";
  $("username").value=data.username||"";
  $("bio").value=data.bio||"";
@@ -378,204 +476,282 @@ async function loadProfile(){
 
 async function saveProfile(){
  if(!currentUser)return;
- const values={
+
+ const username=$("username").value.trim();
+
+ if(!username){
+  say("profileMessage","Username is required.");
+  return;
+ }
+
+ const {error}=await db.from("profiles")
+ .update({
   full_name:$("fullName").value.trim(),
-  username:$("username").value.trim(),
+  username:username,
   bio:$("bio").value.trim()
- };
- if(!values.username){say("profileMessage","Username is required.");return}
- const {error}=await db.from("profiles").update(values).eq("id",currentUser.id);
- if(error){say("profileMessage",error.message);return}
- say("profileMessage","Profile updated successfully!");
+ }).eq("id",currentUser.id);
+
+ if(error){
+  say("profileMessage",error.message);
+  return;
+ }
+
+ say("profileMessage","Profile saved successfully!");
  await loadProfile();
 }
 
+$("profileBtn").addEventListener("click",()=>{
+ showPage("profile");
+ loadProfile();
+});
+
+$("saveProfileBtn").addEventListener("click",saveProfile);
+
+/* IMAGE UPLOAD */
 async function uploadFile(file){
- if(!file)return null;
- if(!file.type.startsWith("image/"))throw Error("Please choose an image.");
- if(file.size>5*1024*1024)throw Error("Image must be smaller than 5 MB.");
- const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
- const path=currentUser.id+"/"+Date.now()+"_"+safeName;
- const {error}=await db.storage.from("chat-images").upload(path,file);
+ if(!file)throw Error("Choose an image first.");
+ if(!file.type.startsWith("image/"))throw Error("Choose an image file.");
+ if(file.size>5*1024*1024)throw Error("Image must be under 5 MB.");
+
+ const name=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+ const path=currentUser.id+"/"+Date.now()+"_"+name;
+
+ const {error}=await db.storage.from("chat-images")
+ .upload(path,file);
+
  if(error)throw error;
+
  const {data}=db.storage.from("chat-images").getPublicUrl(path);
  return data.publicUrl;
 }
 
 async function uploadAvatar(){
- const file=$("avatarFile").files[0];
- if(!file){say("uploadMessage","Choose an image first.");return}
  try{
   say("uploadMessage","Uploading...");
+  const file=$("avatarFile").files[0];
   const url=await uploadFile(file);
+
   const {error}=await db.from("profiles")
-   .update({avatar_url:url}).eq("id",currentUser.id);
+  .update({avatar_url:url}).eq("id",currentUser.id);
+
   if(error)throw error;
-  say("uploadMessage","Profile picture updated!");
+
+  say("uploadMessage","Picture updated!");
   await loadProfile();
- }catch(e){say("uploadMessage",e.message)}
+ }catch(e){
+  say("uploadMessage",e.message);
+ }
 }
 
-async function searchUsers(){
- const q=$("userSearch").value.trim();
- if(q.length<2){$("searchResults").innerHTML="";return}
- const {data,error}=await db.from("profiles")
- .select("id,username,full_name,avatar_url,bio")
- .ilike("username","%"+q+"%").neq("id",currentUser.id).limit(10);
- if(error){$("searchResults").textContent=error.message;return}
- renderUsers(data,$("searchResults"));
-}
+$("uploadAvatarBtn").addEventListener("click",uploadAvatar);
 
-async function searchPrivate(){
- const q=$("privateSearch").value.trim();
- if(q.length<2){$("privateResults").innerHTML="";return}
- const {data,error}=await db.from("profiles")
- .select("id,username,full_name,avatar_url")
- .ilike("username","%"+q+"%").neq("id",currentUser.id).limit(10);
- if(error){$("privateResults").textContent=error.message;return}
- renderUsers(data,$("privateResults"));
-}
-
+/* USER SEARCH */
 function renderUsers(users,container){
  container.innerHTML="";
- if(!users.length){container.textContent="No users found.";return}
- users.forEach(u=>{
+
+ if(!users.length){
+  container.textContent="No users found.";
+  return;
+ }
+
+ users.forEach(user=>{
   const item=document.createElement("div");
   item.className="listitem";
+
   const img=document.createElement("img");
-  img.src=u.avatar_url||"https://placehold.co/100x100/172c4e/ffffff?text=I";
+  img.src=user.avatar_url||
+  "https://placehold.co/100x100/172c4e/ffffff?text=I";
+
   const info=document.createElement("div");
   info.className="info";
+
   const name=document.createElement("b");
-  name.textContent=u.full_name||u.username;
+  name.textContent=user.full_name||user.username||"User";
+
   const handle=document.createElement("p");
-  handle.className="small";handle.textContent="@"+u.username;
+  handle.className="small";
+  handle.textContent="@"+(user.username||"user");
+
+  const button=document.createElement("button");
+  button.textContent="Chat";
+  button.addEventListener("click",()=>startPrivate(user));
+
   info.append(name,handle);
-  const btn=document.createElement("button");
-  btn.textContent="Chat";
-  btn.onclick=()=>startPrivate(u);
-  item.append(img,info,btn);
+  item.append(img,info,button);
   container.append(item);
  });
 }
 
+async function searchUsers(inputId,resultId){
+ const q=$(inputId).value.trim();
+ const result=$(resultId);
+
+ if(q.length<2){
+  result.innerHTML="";
+  return;
+ }
+
+ const {data,error}=await db.from("profiles")
+ .select("id,username,full_name,avatar_url")
+ .ilike("username","%"+q+"%")
+ .neq("id",currentUser.id).limit(10);
+
+ if(error){
+  result.textContent=error.message;
+  return;
+ }
+
+ renderUsers(data||[],result);
+}
+
+$("userSearch").addEventListener("input",()=>{
+ searchUsers("userSearch","searchResults");
+});
+
+$("privateSearch").addEventListener("input",()=>{
+ searchUsers("privateSearch","privateResults");
+});
+
+/* PRIVATE CHAT */
 async function startPrivate(user){
  try{
-  say("chatStatus","Opening conversation...");
   const {data:conv,error}=await db.from("conversations")
-   .insert({title:"Private Chat",is_group:false,created_by:currentUser.id})
-   .select().single();
+  .insert({
+   title:"Private Chat",
+   is_group:false,
+   created_by:currentUser.id
+  }).select().single();
+
   if(error)throw error;
 
   const {error:memberError}=await db.from("conversation_members")
-   .insert([
-    {conversation_id:conv.id,user_id:currentUser.id},
-    {conversation_id:conv.id,user_id:user.id}
-   ]);
+  .insert([
+   {conversation_id:conv.id,user_id:currentUser.id},
+   {conversation_id:conv.id,user_id:user.id}
+  ]);
+
   if(memberError)throw memberError;
+
   await openChat(conv,user.username);
- }catch(e){alert("Could not start chat: "+e.message)}
+ }catch(e){
+  alert("Private chat error: "+e.message);
+ }
 }
 
+/* GROUP CHAT */
 async function createGroup(){
  const name=$("groupName").value.trim();
- if(!name){say("groupMessage","Enter a group name.");return}
+
+ if(!name){
+  say("groupMessage","Enter a group name.");
+  return;
+ }
+
  try{
   const {data:conv,error}=await db.from("conversations")
-   .insert({title:name,is_group:true,created_by:currentUser.id})
-   .select().single();
+  .insert({
+   title:name,
+   is_group:true,
+   created_by:currentUser.id
+  }).select().single();
+
   if(error)throw error;
+
   const {error:e}=await db.from("conversation_members")
-   .insert({conversation_id:conv.id,user_id:currentUser.id});
+  .insert({
+   conversation_id:conv.id,
+   user_id:currentUser.id
+  });
+
   if(e)throw e;
-  say("groupMessage","Group created!");
+
+  say("groupMessage","Group created successfully!");
   $("groupName").value="";
   await loadChats();
- }catch(e){say("groupMessage",e.message)}
+ }catch(e){
+  say("groupMessage",e.message);
+ }
 }
 
+$("createGroupBtn").addEventListener("click",createGroup);
+
+/* CONVERSATION LIST */
 async function loadChats(){
- if(!currentUser)return;
+ if(!currentUser||!db)return;
+
  const {data:members,error}=await db.from("conversation_members")
  .select("conversation_id").eq("user_id",currentUser.id);
- if(error){$("chatList").textContent=error.message;return}
+
+ if(error){
+  $("chatList").textContent=error.message;
+  return;
+ }
+
  const ids=[...new Set((members||[]).map(x=>x.conversation_id))];
+
  if(!ids.length){
   $("chatList").textContent="No conversations yet.";
   $("groupList").textContent="No groups yet.";
   return;
  }
+
  const {data:convs,error:e}=await db.from("conversations")
  .select("*").in("id",ids).order("created_at",{ascending:false});
- if(e){$("chatList").textContent=e.message;return}
+
+ if(e){
+  $("chatList").textContent=e.message;
+  return;
+ }
 
  $("chatList").innerHTML="";
  $("groupList").innerHTML="";
- for(const c of convs||[]){
+
+ (convs||[]).forEach(c=>{
   const item=document.createElement("div");
   item.className="listitem";
+
   const info=document.createElement("div");
   info.className="info";
-  const name=document.createElement("b");
-  name.textContent=c.title|| (c.is_group?"Group":"Private Chat");
+
+  const title=document.createElement("b");
+  title.textContent=c.title||"Conversation";
+
   const type=document.createElement("p");
   type.className="small";
   type.textContent=c.is_group?"Group Chat":"Private Chat";
-  info.append(name,type);
-  const btn=document.createElement("button");
-  btn.textContent="Open";
-  btn.onclick=()=>openChat(c,c.title);
-  item.append(info,btn);
+
+  const button=document.createElement("button");
+  button.textContent="Open";
+  button.addEventListener("click",()=>openChat(c,c.title));
+
+  info.append(title,type);
+  item.append(info,button);
+
   $("chatList").append(item);
-  if(c.is_group)$("groupList").append(item.cloneNode(true));
+
+  if(c.is_group){
+   const copy=item.cloneNode(true);
+   copy.querySelector("button").addEventListener("click",()=>openChat(c,c.title));
+   $("groupList").append(copy);
+  }
+ });
+
+ if(!$("groupList").children.length){
+  $("groupList").textContent="No groups yet.";
  }
- if(!$("groupList").children.length)$("groupList").textContent="No groups yet.";
 }
 
+/* CHAT WINDOW */
 async function openChat(conv,title){
  currentConversation=conv;
  showPage("chatWindow");
  $("chatTitle").textContent=title||"Conversation";
+
  await loadMessages();
+
  if(realtimeChannel)await db.removeChannel(realtimeChannel);
+
  realtimeChannel=db.channel("chat-"+conv.id)
  .on("postgres_changes",{
-  event:"INSERT",schema:"public",table:"messages",
-  filter:"conversation_id=eq."+conv.id
- },()=>loadMessages())
- .subscribe();
-}
-
-async function loadMessages(){
- if(!currentConversation)return;
- const {data,error}=await db.from("messages")
- .select("*").eq("conversation_id",currentConversation.id)
- .order("created_at",{ascending:true});
- if(error){$("chatMessages").textContent=error.message;return}
- const box=$("chatMessages");
- box.innerHTML="";
- for(const m of data||[]){
-  const div=document.createElement("div");
-  div.className="msg"+(m.sender_id===currentUser.id?" mine":"");
-  const small=document.createElement("small");
-  small.textContent=m.sender_id===currentUser.id?"You":"Member";
-  div.append(small);
-  if(m.content.startsWith("IMAGE:")){
-   const img=document.createElement("img");
-   img.src=m.content.slice(6);
-   img.alt="Shared image";
-   div.append(img);
-  }else{
-   const text=document.createElement("div");
-   text.textContent=m.content;
-   div.append(text);
-  }
-  box.append(div);
- }
- box.scrollTop=box.scrollHeight;
-}
-
-async function sendMessage(){
- if(!currentConversation)return;
- const text=$("chatText").value.trim();
- if(!text)
+  event:"INSERT",
+  schema:"public",
